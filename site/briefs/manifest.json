@@ -1,6 +1,14 @@
 {
  "editions": [
   {
+   "date": "2026-12-14",
+   "pdf": "briefs/PDB_2026-12-14.pdf.enc",
+   "json": "briefs/PDB_2026-12-14.json.enc",
+   "articles": 7,
+   "published_at": "2026-12-14T09:55:30+00:00",
+   "meta": "briefs/PDB_2026-12-14.meta.enc"
+  },
+  {
    "date": "2026-12-13",
    "pdf": "briefs/PDB_2026-12-13.pdf.enc",
    "json": "briefs/PDB_2026-12-13.json.enc",
@@ -521,5 +529,5 @@
    "meta": "briefs/PDB_2026-10-08.meta.enc"
   }
  ],
- "updated_at": "2026-12-13T09:55:32+00:00"
+ "updated_at": "2026-12-14T09:55:30+00:00"
 }
