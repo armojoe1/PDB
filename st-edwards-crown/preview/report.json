@@ -1,0 +1,202 @@
+{
+ "parts": [
+  {
+   "name": "01_coronet_x1",
+   "size": [
+    167.1,
+    217.1,
+    105.5
+   ],
+   "volume_cm3": 212.0,
+   "tris": 169020,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "02_arch_side_x2",
+   "size": [
+    100.9,
+    88.3,
+    40.0
+   ],
+   "volume_cm3": 30.8,
+   "tris": 17918,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "03_arch_front_back_x2",
+   "size": [
+    125.9,
+    88.2,
+    40.0
+   ],
+   "volume_cm3": 35.2,
+   "tris": 19458,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "04_arch_hub_x1",
+   "size": [
+    40.6,
+    40.6,
+    4.0
+   ],
+   "volume_cm3": 3.7,
+   "tris": 736,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "05_monde_x1",
+   "size": [
+    44.5,
+    44.5,
+    51.0
+   ],
+   "volume_cm3": 40.7,
+   "tris": 11602,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "06_top_cross_half_x2",
+   "size": [
+    65.6,
+    71.8,
+    6.5
+   ],
+   "volume_cm3": 6.6,
+   "tris": 5090,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "07_pin_x1",
+   "size": [
+    7.9,
+    7.9,
+    11.4
+   ],
+   "volume_cm3": 0.6,
+   "tris": 252,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "08_ermine_band_optional_x1",
+   "size": [
+    191.8,
+    240.1,
+    34.7
+   ],
+   "volume_cm3": 329.4,
+   "tris": 11738,
+   "pieces": 1,
+   "ok": true
+  },
+  {
+   "name": "00_jewel_test_coupon",
+   "size": [
+    143.0,
+    24.0,
+    3.0
+   ],
+   "volume_cm3": 8.5,
+   "tris": 1164,
+   "pieces": 1,
+   "ok": true
+  }
+ ],
+ "frame": {
+  "width": 218.1,
+  "depth": 268.2,
+  "height": 273.2,
+  "height_with_ermine": 302.0
+ },
+ "band": {
+  "perimeter": 605.7,
+  "beads_per_row": 87
+ },
+ "jewels": {
+  "SQ14:emerald": 2,
+  "R4:aqua": 96,
+  "R4:clear": 68,
+  "RC10x14:aqua": 2,
+  "SQ14:green": 3,
+  "RC10x14:pink": 2,
+  "SQ14:sapphire": 2,
+  "RC10x14:amethyst": 2,
+  "RC10x14:topaz": 2,
+  "SQ14:ruby": 1,
+  "SQ16:aqua": 4,
+  "SQ8:aqua": 32,
+  "SQ8:ruby": 12,
+  "SQ8:sapphire": 4,
+  "R8:garnet": 2,
+  "R6:aqua": 28,
+  "R6:clear": 40,
+  "R5:aqua": 8,
+  "R5:clear": 12,
+  "R8:sapphire": 2,
+  "R4:sapphire": 12,
+  "OV13x18:green": 4,
+  "OV13x18:sapphire": 2,
+  "OV13x18:amethyst": 2,
+  "R10:clear": 2,
+  "R6:ruby": 4
+ },
+ "colours": {
+  "clear": [
+   0.93,
+   0.96,
+   1.0
+  ],
+  "aqua": [
+   0.62,
+   0.86,
+   0.93
+  ],
+  "ruby": [
+   0.75,
+   0.05,
+   0.12
+  ],
+  "sapphire": [
+   0.1,
+   0.25,
+   0.8
+  ],
+  "emerald": [
+   0.02,
+   0.45,
+   0.25
+  ],
+  "amethyst": [
+   0.48,
+   0.18,
+   0.62
+  ],
+  "pink": [
+   0.88,
+   0.3,
+   0.52
+  ],
+  "green": [
+   0.05,
+   0.33,
+   0.2
+  ],
+  "garnet": [
+   0.45,
+   0.05,
+   0.1
+  ],
+  "topaz": [
+   0.95,
+   0.8,
+   0.45
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+# bulky intermediate meshes used only to draw the pictures (regenerate with generate_crown.py)
+preview/assembly/
+preview/exploded/
+__pycache__/
