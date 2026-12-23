@@ -67,8 +67,8 @@ on the real crown and is not one of the printed parts.
 Gold parts together: about 17 hours and 385 g. With the ermine band and the test
 coupon: about 21.5 hours and 540 g, so one 1 kg spool is plenty.
 
-Times and weights come from a test slice in PrusaSlicer with speeds set close to the
-P2S defaults. Bambu Studio will give somewhat different numbers.
+Times and weights come from a test slice in PrusaSlicer with speeds set close to a
+P1S's defaults. Bambu Studio with a P2S will give somewhat different numbers.
 
 - **Coronet** - the band, four crosses pattee and four fleurs-de-lis in one piece, so
   there are no seams round the band.
