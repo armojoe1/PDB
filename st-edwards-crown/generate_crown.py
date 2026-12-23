@@ -45,7 +45,7 @@ MONDE_R = 20.5
 MONDE_CZ = 190.0
 TOPCROSS_CZ = 236.0
 CLR = 0.2                           # general fit clearance per side
-POCKET_CLR = 0.2                    # jewel pocket clearance per side
+POCKET_EXTRA = 0.0                  # extra room per side on every jewel pocket (raise if stones are tight)
 PIN_D = 7.9                         # dowel joining monde and hub
 PEG_D = 4.0                         # hub pegs that lock the four arches
 PEG_XY = (14.5, 6.0)                # peg position for the arch that runs along +X
@@ -239,20 +239,39 @@ def compose(a, b):
 # --------------------------------------------------------------------------
 # Jewel pockets
 # --------------------------------------------------------------------------
+# The pockets are sized for the stones the kit is built round (see README, "Jewels"), so
+# each one drops in and is glued:
+#  - flat-back acrylic gems for the large stones, pocket = listed size + 0.2 to 0.25 mm per
+#    side (the listings give inches, so 0.31 in may be 7.9 or 8.0 mm; both fit);
+#  - flat-back glass rhinestones, 4 mm and 6.35 mm, for the small rounds, pocket = stone
+#    + 0.25 to 0.3 mm per side.
 STONES = {
-    # code: (description, pocket outline builder, nominal (w, h))
-    "R4": ("round 4 mm", lambda: circle(2.0 + POCKET_CLR, 32), (4, 4)),
-    "R5": ("round 5 mm", lambda: circle(2.5 + POCKET_CLR, 32), (5, 5)),
-    "R6": ("round 6 mm", lambda: circle(3.0 + POCKET_CLR, 40), (6, 6)),
-    "R8": ("round 8 mm", lambda: circle(4.0 + POCKET_CLR, 48), (8, 8)),
-    "R10": ("round 10 mm", lambda: circle(5.0 + POCKET_CLR, 56), (10, 10)),
-    "SQ8": ("square 8 x 8 mm", lambda: rect(8 + 2 * POCKET_CLR, 8 + 2 * POCKET_CLR), (8, 8)),
-    "SQ14": ("square 14 x 14 mm", lambda: rect(14 + 2 * POCKET_CLR, 14 + 2 * POCKET_CLR), (14, 14)),
-    "SQ16": ("square 16 x 16 mm", lambda: rect(16 + 2 * POCKET_CLR, 16 + 2 * POCKET_CLR), (16, 16)),
-    "RC10x14": ("rectangle / octagon 10 x 14 mm",
-                lambda: rect(10 + 2 * POCKET_CLR, 14 + 2 * POCKET_CLR), (10, 14)),
-    "OV13x18": ("oval 13 x 18 mm", lambda: ellipse(6.5 + POCKET_CLR, 9.0 + POCKET_CLR), (13, 18)),
+    # code: (description, shape, stone (w, h), pocket (w, h))
+    "R4": ("flat-back clear rhinestone 4 mm", "round", (4.0, 4.0), (4.5, 4.5)),
+    "R6": ("flat-back clear rhinestone 6.35 mm", "round", (6.35, 6.35), (7.0, 7.0)),
+    "R8": ("flat-back round gem 7.9 mm (0.31 in)", "round", (7.9, 7.9), (8.4, 8.4)),
+    "R10": ("flat-back round gem 9.9 mm (0.39 in)", "round", (9.9, 9.9), (10.4, 10.4)),
+    "SQ8": ("flat-back square gem 7.9 mm (0.31 in)", "rect", (7.9, 7.9), (8.4, 8.4)),
+    "SQ12": ("flat-back square gem 11.9 mm (0.47 in)", "rect", (11.9, 11.9), (12.4, 12.4)),
+    "RC10x14": ("flat-back rectangle gem 10.2 x 14.0 mm (0.4 x 0.55 in)", "rect",
+                (10.2, 14.0), (10.6, 14.4)),
+    "OV10x14": ("flat-back oval gem 9.7 x 13.7 mm (0.38 x 0.54 in)", "oval",
+                (9.7, 13.7), (10.2, 14.2)),
 }
+
+
+def stone_outline(code, pocket=False):
+    """Outline of a stone, or of its pocket."""
+    _, shape, stone, slot = STONES[code]
+    w, h = slot if pocket else stone
+    if pocket:
+        w, h = w + 2 * POCKET_EXTRA, h + 2 * POCKET_EXTRA
+    if shape == "round":
+        return circle(w / 2, 32 if w < 6.0 else 48)
+    if shape == "oval":
+        return ellipse(w / 2, h / 2)
+    return rect(w, h)
+
 
 COLOURS = {
     "clear": (0.93, 0.96, 1.0), "aqua": (0.62, 0.86, 0.93), "ruby": (0.75, 0.05, 0.12),
@@ -271,18 +290,20 @@ class Pockets:
         self.part = part
         self.cutters = []
         self.gems = []      # (colour, manifold) in the part's build coordinates
+        self.slots = []     # (code, where, pocket outline, frame, floor)
 
     def add(self, code, colour, tf, floor, where, rot=0.0):
         """tf: 3x4 local frame (x right, y up, z outward) on the surface.
         floor: pocket floor height above the frame origin."""
-        outline = STONES[code][1]()
+        outline = stone_outline(code, pocket=True)
         if rot:
             outline = outline.rotate(rot)
         cut = extrude(outline, floor, floor + 8.0).transform(tf)
         self.cutters.append(cut)
+        self.slots.append((code, where, outline, tf, floor))
         w, h = STONES[code][2]
         gem_h = max(1.4, 0.42 * min(w, h))
-        stone = STONES[code][1]().offset(-POCKET_CLR, JoinType.Round)
+        stone = stone_outline(code)
         if rot:
             stone = stone.rotate(rot)
         gem = union([extrude(stone, floor, floor + 0.35 * gem_h),
@@ -294,6 +315,17 @@ class Pockets:
         if not self.cutters:
             return man
         return man - union(self.cutters)
+
+    def thin_walls(self, man, wall=0.4):
+        """Pockets with less than `wall` of plastic round them, just above the pocket floor."""
+        bad = []
+        for code, where, outline, tf, floor in self.slots:
+            ring = outline.offset(wall, JoinType.Round) - outline
+            ring = extrude(ring, floor + 0.05, floor + 0.35).transform(tf)
+            missing = 1.0 - (ring ^ man).volume() / ring.volume()
+            if missing > 0.02:
+                bad.append((code, where, round(100 * missing)))
+        return bad
 
 
 def boss(top_outline, h, base_z=-0.3):
@@ -363,10 +395,15 @@ BAND_COLOURS = ["emerald", "aqua", "green", "pink", "sapphire", "amethyst", "eme
                 "ruby", "aqua", "green", "topaz", "sapphire", "pink", "green", "amethyst"]
 
 
+# Half-size of the window the eight small stones are laid out round, and of the mount's
+# middle.  It is the centre stone the kit was first drawn for (14 mm square, 10 x 14 mm
+# rectangle), so the small stones and the mount stay as they were with a smaller centre stone.
+CLUSTER_WINDOW = {"SQ12": (7.2, 7.2), "RC10x14": (5.2, 7.2)}
+
+
 def cluster_layout(code):
-    w, h = STONES[code][2]
-    hx, hy = w / 2 + POCKET_CLR, h / 2 + POCKET_CLR
-    g = 2.2 + 0.8                                   # small pocket radius + dividing wall
+    hx, hy = CLUSTER_WINDOW[code]
+    g = 2.2 + 0.8                                   # small stone centre to window edge
     small = [(hx + g, 0), (-hx - g, 0), (0, hy + g), (0, -hy - g)]
     q = g / math.sqrt(2) + 0.15
     small += [(sx * (hx + q), sy * (hy + q)) for sx in (1, -1) for sy in (1, -1)]
@@ -374,11 +411,13 @@ def cluster_layout(code):
 
 
 def band_cluster_boss(code):
-    w, h = STONES[code][2]
-    top = [rrect(w + 2 * POCKET_CLR + 1.8, h + 2 * POCKET_CLR + 1.8, 1.2)]
-    top += [circle(3.0, 28).translate(p) for p in cluster_layout(code)]
-    top = cs_union(top).offset(0.35, JoinType.Round).offset(-0.35, JoinType.Round)
-    return boss(top, 1.5)
+    hx, hy = CLUSTER_WINDOW[code]
+    lobes = [rrect(2 * hx + 1.8, 2 * hy + 1.8, 1.2)]
+    lobes += [circle(3.0, 28).translate(p) for p in cluster_layout(code)]
+    top = cs_union(lobes).offset(0.35, JoinType.Round).offset(-0.35, JoinType.Round)
+    # the lobes are added one by one as well, so the flanks in the notches between them
+    # slope outwards and every small pocket keeps a full wall down to its floor
+    return union([boss(top, 1.5)] + [boss(lobe, 1.5) for lobe in lobes])
 
 
 # --------------------------------------------------------------------------
@@ -469,7 +508,7 @@ def band_cross_flat(pk, s0):
     def fr(x, y):
         return band_frame(s0 + x, CROSS_CY + y, PLQ_FRONT, lean=True)
 
-    pk.add("SQ16", "aqua", fr(0, 0), 0.1, "cross pattee centre")
+    pk.add("SQ12", "aqua", fr(0, 0), 0.1, "cross pattee centre")
     for i, col in zip((-1, 0, 1), ("aqua", "ruby", "aqua")):
         pk.add("SQ8", col, fr(i * 9.0, ty), 0.3, "cross pattee arm")
         pk.add("SQ8", col, fr(sx, i * 9.0), 0.3, "cross pattee arm")
@@ -528,19 +567,20 @@ def fleur_flat(pk, s0, colour):
     body = [extrude(outline, PLQ_BACK, PLQ_FRONT)]
     f = PLQ_FRONT
     clip = extrude(outline.offset(-0.5, JoinType.Round), -10, 10)
-    stones = [("R8", colour, (0.0, 25.5), 1.4, "fleur-de-lis centre"),
-              ("R6", "aqua", (0.0, 7.5), 1.2, "fleur-de-lis foot"),
-              ("R6", "clear", (0.0, 37.5), 1.2, "fleur-de-lis petal"),
-              ("R5", "aqua", (0.0, 46.5), 1.1, "fleur-de-lis petal"),
-              ("R4", "clear", (0.0, 54.0), 1.0, "fleur-de-lis petal")]
+    # code, colour, position, mount height, mount top radius, where.  The mounts keep the
+    # sizes the kit has always had; the 3.6 mm ones were drawn for a 5 mm stone.
+    stones = [("R8", colour, (0.0, 25.5), 1.4, 5.1, "fleur-de-lis centre"),
+              ("R6", "clear", (0.0, 7.5), 1.2, 4.1, "fleur-de-lis foot"),
+              ("R6", "clear", (0.0, 37.5), 1.2, 4.1, "fleur-de-lis petal"),
+              ("R4", "clear", (0.0, 46.5), 1.1, 3.6, "fleur-de-lis petal"),
+              ("R4", "clear", (0.0, 54.0), 1.0, 3.1, "fleur-de-lis petal")]
     for sgn in (1, -1):
-        for u, code, col in ((0.38, "R5", "clear"), (0.66, "R4", "aqua")):
+        for u, h, rad in ((0.38, 1.0, 3.6), (0.66, 1.0, 3.1)):
             p = horn_point(u)
-            stones.append((code, col, (sgn * p[0], p[1]), 1.0, "fleur-de-lis petal"))
-        stones.append(("R6", "clear", (sgn * HORN_TIP[0], HORN_TIP[1]), 1.2, "fleur-de-lis petal"))
-        stones.append(("R4", "aqua", (sgn * LEAF[2][0], LEAF[2][1]), 0.9, "fleur-de-lis leaf"))
-    for code, col, (x, y), h, where in stones:
-        rad = STONES[code][2][0] / 2 + POCKET_CLR + 0.9
+            stones.append(("R4", "clear", (sgn * p[0], p[1]), h, rad, "fleur-de-lis petal"))
+        stones.append(("R6", "clear", (sgn * HORN_TIP[0], HORN_TIP[1]), 1.2, 4.1, "fleur-de-lis petal"))
+        stones.append(("R4", "clear", (sgn * LEAF[2][0], LEAF[2][1]), 0.9, 3.1, "fleur-de-lis leaf"))
+    for code, col, (x, y), h, rad, where in stones:
         b = boss(circle(rad, 36), h).translate((x, y, f)) ^ clip
         body.append(b)
         pk.add(code, col, band_frame(s0 + x, BAND_H + y, PLQ_FRONT, lean=True), h - 1.1, where)
@@ -568,13 +608,12 @@ def build_coronet():
 
     # sixteen jewel clusters
     for k in range(16):
-        code = "SQ14" if k % 2 == 0 else "RC10x14"
+        code = "SQ12" if k % 2 == 0 else "RC10x14"
         s0 = k_s(k)
         solids.append(warp_to_band(band_cluster_boss(code).translate((0, BAND_H / 2, 0)), s0, False))
         pk.add(code, BAND_COLOURS[k], band_frame(s0, BAND_H / 2), 0.1, "band cluster centre")
-        for i, (x, y) in enumerate(cluster_layout(code)):
-            pk.add("R4", "clear" if i % 2 else "aqua", band_frame(s0 + x, BAND_H / 2 + y),
-                   0.5, "band cluster surround")
+        for x, y in cluster_layout(code):
+            pk.add("R4", "clear", band_frame(s0 + x, BAND_H / 2 + y), 0.5, "band cluster surround")
 
     plaques = {}
     for k in (0, 4, 8, 12):
@@ -699,17 +738,15 @@ def build_arch(long_axis, cross_plaque):
         s0 = frac * L
         if kind == "Q":
             lay = quatrefoil_layout()
-            top = cs_union([circle(STONES[c][2][0] / 2 + POCKET_CLR + 0.9, 32).translate(p)
-                            for c, p in lay])
+            top = cs_union([circle(3.1 if c == "R4" else 4.1, 32).translate(p) for c, p in lay])
             top = top.offset(0.4, JoinType.Round).offset(-0.4, JoinType.Round)
             solids.append(warp_to_arch(boss(top, 1.4), curve, s0))
-            for i, (c, (x, y)) in enumerate(lay):
-                col = "sapphire" if c == "R4" else ("clear" if i % 2 else "aqua")
-                pk.add(c, col, arch_frame(curve, s0 + x, y), 0.3, "arch quatrefoil")
+            for c, (x, y) in lay:
+                pk.add(c, "clear", arch_frame(curve, s0 + x, y), 0.3, "arch quatrefoil")
         else:
-            top = ellipse(9.0 + POCKET_CLR + 1.0, 6.5 + POCKET_CLR + 1.0)
+            top = ellipse(10.2, 7.7)
             solids.append(warp_to_arch(boss(top, 1.6), curve, s0))
-            pk.add("OV13x18", colours_big[nbig], arch_frame(curve, s0, 0.0), 0.1,
+            pk.add("OV10x14", colours_big[nbig], arch_frame(curve, s0, 0.0), 0.1,
                    "arch large stone", rot=90.0)
             nbig += 1
 
@@ -779,7 +816,7 @@ def build_monde():
         ez = np.array([math.cos(a), math.sin(a), 0.0])
         ex = np.array([-math.sin(a), math.cos(a), 0.0])
         ey = np.cross(ez, ex)
-        pk.add("R5", "clear" if i % 2 else "aqua", tf_from_axes(o, ex, ey, ez), -1.1, "monde belt")
+        pk.add("R4", "clear", tf_from_axes(o, ex, ey, ez), -1.1, "monde belt")
     man = pk.cut(man)
     top = cz + R + 1.5
     man -= Manifold.cube((12.4, 6.9, 12.0), True).translate((0, 0, top - 10.5 + 6.0 - 0.5))
@@ -828,12 +865,12 @@ def build_top_cross_half():
         return np.array([[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, TC_T]], dtype=np.float64)
 
     pk.add("R10", "clear", fr(0, 0), -0.4, "top cross centre")
-    for p, col in zip(arm_pos, ("clear", "clear", "ruby", "ruby")):
-        pk.add("R6", col, fr(*p), -0.4, "top cross arm")
+    for p in arm_pos:
+        pk.add("R6", "clear", fr(*p), -0.4, "top cross arm")
     for sx in (1, -1):
         for sy in (1, -1):
-            pk.add("R4", "aqua", fr(sx * 9.2, sy * 19.5), -1.1, "top cross arm tip")
-            pk.add("R4", "aqua", fr(sx * 19.5, sy * 9.2), -1.1, "top cross arm tip")
+            pk.add("R4", "clear", fr(sx * 9.2, sy * 19.5), -1.1, "top cross arm tip")
+            pk.add("R4", "clear", fr(sx * 19.5, sy * 9.2), -1.1, "top cross arm tip")
     man = pk.cut(man)
     # alignment holes for 1.75 mm filament offcuts (back face)
     for x in (8.4, -8.4):
@@ -914,8 +951,8 @@ def build_coupon():
     x = 4.0
     cut = []
     for code in codes:
-        w, h = STONES[code][2]
-        cut.append(extrude(STONES[code][1](), 1.4, 5).translate((x + w / 2 + 0.5, 12.0, 0)))
+        w, h = STONES[code][3]
+        cut.append(extrude(stone_outline(code, pocket=True), 1.4, 5).translate((x + w / 2 + 0.5, 12.0, 0)))
         x += w + 4.5
     plate = Manifold.cube((x, 24.0, 3.0))
     return plate - union(cut)
@@ -1059,6 +1096,12 @@ def main():
                 print(f"  {names[i]} / {names[j]}: {v:.1f}")
             worst = max(worst, v)
     print(f"  worst overlap {worst:.2f} mm3")
+    thin = []
+    for pk, man in ((pk_cor, coronet), (pk_as, arch_s), (pk_al, arch_l), (pk_m, monde), (pk_tc, tch)):
+        thin += [(pk.part,) + t for t in pk.thin_walls(man)]
+    print(f"jewel pockets with less than 0.4 mm of wall round them: {len(thin)}")
+    for t in thin:
+        print("  ", t)
     zs = [m.bounding_box() for n, m in asm.items() if n != "ermine"]
     frame_h = max(b[5] for b in zs) - min(b[2] for b in zs)
     eb = ermine.bounding_box()
@@ -1079,7 +1122,7 @@ def main():
     by_code = {}
     for (code, col), n in table.items():
         by_code.setdefault(code, {})[col] = n
-    lines = ["| Stone (flat-back) | Total | Suggested colours | Where |", "|---|---|---|---|"]
+    lines = ["| Stone | Pocket (mm) | Total | Suggested colours | Where |", "|---|---|---|---|---|"]
     total = 0
     order = list(STONES.keys())
     for code in order:
@@ -1089,10 +1132,12 @@ def main():
         n = sum(cols.values())
         total += n
         places = sorted(set().union(*[where[(code, c)] for c in cols]))
-        lines.append(f"| {STONES[code][0]} | {n} | "
+        pw, ph = (v + 2 * POCKET_EXTRA for v in STONES[code][3])
+        slot = f"{pw:.1f} round" if STONES[code][1] == "round" else f"{pw:.1f} x {ph:.1f}"
+        lines.append(f"| {STONES[code][0]} | {slot} | {n} | "
                      + ", ".join(f"{v} {k}" for k, v in sorted(cols.items(), key=lambda kv: -kv[1]))
                      + " | " + "; ".join(places) + " |")
-    lines.append(f"| **All stones** | **{total}** | | |")
+    lines.append(f"| **All stones** | | **{total}** | | |")
     with open(os.path.join(HERE, "jewel_schedule.md"), "w") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -1104,7 +1149,7 @@ def main():
                        band=dict(perimeter=round(PLAN.L, 1), beads_per_row=n_beads),
                        jewels={f"{k[0]}:{k[1]}": v for k, v in table.items()},
                        colours=COLOURS), fh, indent=1)
-    return 0 if all(r["ok"] for r in report) else 1
+    return 0 if all(r["ok"] for r in report) and not thin else 1
 
 
 if __name__ == "__main__":

@@ -7,8 +7,8 @@
     217.1,
     105.5
    ],
-   "volume_cm3": 212.0,
-   "tris": 169020,
+   "volume_cm3": 214.5,
+   "tris": 172384,
    "pieces": 1,
    "ok": true
   },
@@ -19,8 +19,8 @@
     88.3,
     40.0
    ],
-   "volume_cm3": 30.8,
-   "tris": 17844,
+   "volume_cm3": 31.0,
+   "tris": 18300,
    "pieces": 1,
    "ok": true
   },
@@ -31,8 +31,8 @@
     88.1,
     40.0
    ],
-   "volume_cm3": 35.2,
-   "tris": 19492,
+   "volume_cm3": 35.3,
+   "tris": 19952,
    "pieces": 1,
    "ok": true
   },
@@ -56,7 +56,7 @@
     51.0
    ],
    "volume_cm3": 40.7,
-   "tris": 11602,
+   "tris": 11666,
    "pieces": 1,
    "ok": true
   },
@@ -67,8 +67,8 @@
     71.8,
     6.5
    ],
-   "volume_cm3": 6.6,
-   "tris": 5090,
+   "volume_cm3": 6.5,
+   "tris": 5186,
    "pieces": 1,
    "ok": true
   },
@@ -99,12 +99,12 @@
   {
    "name": "00_jewel_test_coupon",
    "size": [
-    143.0,
+    111.9,
     24.0,
     3.0
    ],
-   "volume_cm3": 8.5,
-   "tris": 1164,
+   "volume_cm3": 7.0,
+   "tris": 1020,
    "pieces": 1,
    "ok": true
   }
@@ -120,32 +120,26 @@
   "beads_per_row": 87
  },
  "jewels": {
-  "SQ14:emerald": 2,
-  "R4:aqua": 96,
-  "R4:clear": 68,
+  "SQ12:emerald": 2,
+  "R4:clear": 196,
   "RC10x14:aqua": 2,
-  "SQ14:green": 3,
+  "SQ12:green": 3,
   "RC10x14:pink": 2,
-  "SQ14:sapphire": 2,
+  "SQ12:sapphire": 2,
   "RC10x14:amethyst": 2,
   "RC10x14:topaz": 2,
-  "SQ14:ruby": 1,
-  "SQ16:aqua": 4,
+  "SQ12:ruby": 1,
+  "SQ12:aqua": 4,
   "SQ8:aqua": 32,
   "SQ8:ruby": 12,
   "SQ8:sapphire": 4,
   "R8:garnet": 2,
-  "R6:aqua": 28,
-  "R6:clear": 40,
-  "R5:aqua": 8,
-  "R5:clear": 12,
+  "R6:clear": 72,
   "R8:sapphire": 2,
-  "R4:sapphire": 12,
-  "OV13x18:green": 4,
-  "OV13x18:sapphire": 2,
-  "OV13x18:amethyst": 2,
-  "R10:clear": 2,
-  "R6:ruby": 4
+  "OV10x14:green": 4,
+  "OV10x14:sapphire": 2,
+  "OV10x14:amethyst": 2,
+  "R10:clear": 2
  },
  "colours": {
   "clear": [

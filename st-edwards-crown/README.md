@@ -2,7 +2,8 @@
 
 A 1:1 scale replica of St Edward's Crown, split into parts that fit a Bambu Lab P1S
 (256 x 256 x 256 mm), slot together without tools, and have 350 flat-floored pockets
-for glue-in jewels. Print it in plain plastic, paint it, then set the stones.
+sized so the stones on the shopping list drop straight in and are glued. Print it in
+plain plastic, paint it, then set the stones.
 
 ![Assembled crown](preview/crown_hero.png)
 
@@ -14,7 +15,7 @@ on the real crown and is not one of the printed parts.
 | Path | What it is |
 |---|---|
 | `stl/` | The nine print-ready STL files (millimetres, already lying the right way up) |
-| `jewel_schedule.md` | Shopping list of stones by shape, size and colour |
+| `jewel_schedule.md` | Shopping list of stones by shape, size and colour, with each pocket size |
 | `preview/` | Pictures: assembled views, exploded view, dimensions, print orientation |
 | `generate_crown.py` | The script that builds everything, if you want to change a size |
 
@@ -53,8 +54,8 @@ on the real crown and is not one of the printed parts.
 
 | File | Print | Size on the bed (mm) | Layer | Time | Filament |
 |---|---|---|---|---|---|
-| `00_jewel_test_coupon.stl` | 1, first | 143 x 24 x 3 | 0.20 | 17 min | 9 g |
-| `01_coronet_x1.stl` | 1 | 167 x 217 x 106 | 0.16 | 10 h 37 min | 220 g |
+| `00_jewel_test_coupon.stl` | 1, first | 112 x 24 x 3 | 0.20 | 14 min | 7 g |
+| `01_coronet_x1.stl` | 1 | 167 x 217 x 106 | 0.16 | 10 h 34 min | 220 g |
 | `02_arch_side_x2.stl` | 2 | 101 x 88 x 40 | 0.20 | 1 h 10 min each | 29 g each |
 | `03_arch_front_back_x2.stl` | 2 | 126 x 88 x 40 | 0.20 | 1 h 17 min each | 33 g each |
 | `04_arch_hub_x1.stl` | 1 | 41 x 41 x 4 | 0.20 | 9 min | 4 g |
@@ -80,8 +81,8 @@ P1S defaults. Bambu Studio will give somewhat different numbers.
 - **Pin** - a short dowel joining the monde to the hub.
 - **Ermine band** - the white fur roll the crown sits on. Optional: print it, or make a
   soft one from faux fur (sizes below).
-- **Test coupon** - one pocket of each of the ten stone sizes, for checking the fit of
-  your stones before the long print.
+- **Test coupon** - one pocket of each of the eight stone sizes, in the order of the table
+  under Jewels, for checking the fit of your stones before the long print.
 
 ## Print settings (Bambu Studio)
 
@@ -101,53 +102,59 @@ the ceilings of the jewel pockets, which are short and print cleanly enough to p
 
 ## Jewels
 
-Buy **flat-back** acrylic or glass stones (often sold as flat-back rhinestones, gems or
-cabochons). Each pocket is the stone's nominal size plus 0.2 mm all round, with a flat
-floor 1.1 to 1.6 mm deep, so stones sit proud like the real settings.
+Every pocket has a flat floor and is a little larger than its stone, so the stone drops in
+onto a dot of glue. The pockets are 1.0 to 1.6 mm deep and the stones sit proud, like the
+real settings. All the stones are **flat-back**: clear glass rhinestones for the small
+"diamonds" and acrylic craft gems for the large coloured stones.
 
-| Stone (flat-back) | Total | Suggested colours | Where |
-|---|---|---|---|
-| round 4 mm | 176 | 96 aqua, 68 clear, 12 sapphire | band cluster surrounds, arch quatrefoils, fleurs-de-lis, top cross arm tips |
-| round 5 mm | 20 | 12 clear, 8 aqua | fleur-de-lis petals, monde belt |
-| round 6 mm | 72 | 40 clear, 28 aqua, 4 ruby | arch quatrefoils, fleurs-de-lis, top cross arms |
-| round 8 mm | 4 | 2 garnet, 2 sapphire | fleur-de-lis centres |
-| round 10 mm | 2 | 2 clear | top cross centre, one each face |
-| square 8 x 8 mm | 48 | 32 aqua, 12 ruby, 4 sapphire | arms of the four crosses |
-| square 14 x 14 mm | 8 | 3 green, 2 emerald, 2 sapphire, 1 ruby | band cluster centres |
-| square 16 x 16 mm | 4 | 4 aqua | centres of the four crosses |
-| rectangle or octagon 10 x 14 mm | 8 | 2 aqua, 2 pink, 2 amethyst, 2 topaz | band cluster centres |
-| oval 13 x 18 mm | 8 | 4 green, 2 sapphire, 2 amethyst | large stones on the arches |
-| **All stones** | **350** | | |
+| Stone | Size as sold | Pocket (mm) | Need | Where |
+|---|---|---|---|---|
+| Clear flat-back rhinestone | 4 mm (SS16) | 4.5 round | 196 | band clusters, arch quatrefoils, fleurs-de-lis, monde belt, top cross arm tips |
+| Clear flat-back rhinestone | 6.35 mm (SS30) | 7.0 round | 72 | arch quatrefoils, fleurs-de-lis, top cross arms |
+| Round gem | 0.31 in (7.9 mm) | 8.4 round | 4 | fleur-de-lis centres |
+| Round gem | 0.39 in (9.9 mm) | 10.4 round | 2 | top cross centre, one each face |
+| Square gem | 0.31 in (7.9 mm) | 8.4 x 8.4 | 48 | arms of the four crosses |
+| Square gem | 0.47 in (11.9 mm) | 12.4 x 12.4 | 12 | band cluster centres (8), centres of the four crosses (4) |
+| Rectangle gem | 0.4 x 0.55 in (10.2 x 14.0 mm) | 10.6 x 14.4 | 8 | band cluster centres |
+| Oval gem | 0.38 x 0.54 in (9.7 x 13.7 mm) | 10.2 x 14.2 | 8 | large stones on the arches |
+| **All stones** | | | **350** | |
 
-Buy a few spares of each size.
+- The rhinestones are the plain round foil-backed kind. Buy a few spares of both sizes.
+- The 0.47 in squares, the rectangles and the ovals come from the mixed gem set with
+  0.47 in rounds and squares. The 0.31 in squares and the 0.31 in and 0.39 in rounds come
+  from the mixed set with 0.39 in rounds.
+- Mixed sets hold only so many of each shape. The crosses need 48 of the 0.31 in squares
+  and the band and crosses need 12 of the 0.47 in squares, so count what one set holds
+  before ordering and buy as many sets as it takes.
+- Suggested colours for the large stones are in `jewel_schedule.md` and below. Use the
+  nearest colours your sets give you.
 
-**Print the test coupon first.** Stone sizes vary by a few tenths of a millimetre between
-sellers. Try each stone in its coupon pocket. If any are tight, raise `POCKET_CLR` in
-`generate_crown.py` (0.3 is a good next step) and run the script again. Paint also
-takes up a little room, so paint the coupon and try the stones again before you paint
-the crown.
+**Print the test coupon first.** Listing sizes are rounded and stones vary by a few tenths
+of a millimetre. Drop each kind of stone into its coupon pocket. If any are tight, raise
+`POCKET_EXTRA` in `generate_crown.py` (0.1 adds 0.2 mm to every pocket) or change that
+stone's pocket size in the `STONES` table, and run the script again. Paint also takes up a
+little room, so paint the coupon and try the stones again before you paint the crown.
 
 ### Where the colours go
 
-- **Band**: sixteen clusters, each a large centre stone ringed by eight 4 mm stones
-  (alternating aqua and clear). Square and rectangular centres alternate. Starting at the
-  front and going round to your right as you face the crown:
-  emerald, aqua, green, pink, sapphire, amethyst, emerald, topaz, ruby (back), aqua,
-  green, topaz, sapphire, pink, green, amethyst.
-- **Crosses on the band**: 16 mm aqua square in the centre. Each arm has a row of three
-  8 mm squares: aqua, ruby, aqua on the top and side arms, and aqua, sapphire, aqua on
-  the bottom arm.
-- **Fleurs-de-lis**: an 8 mm centre stone (garnet on two, sapphire on the other two),
-  the rest clear and aqua.
-- **Arches**: each half-arch has five clusters. Three are quatrefoils (a 4 mm sapphire
-  with four 6 mm stones round it) and two are 13 x 18 mm ovals: green lower and sapphire
-  upper on the side arches, green lower and amethyst upper on the front and back arches.
-- **Monde**: eight 5 mm stones round the belt, alternating clear and aqua.
-- **Top cross**, each face: 10 mm clear centre, 6 mm clear on the upright arms, 6 mm
-  ruby on the side arms, 4 mm aqua at the arm tips.
+- **Band**: sixteen clusters, each a large centre stone ringed by eight 4 mm rhinestones.
+  Square and rectangular centres alternate. Starting at the front and going round to your
+  right as you face the crown: emerald, aqua, green, pink, sapphire, amethyst, emerald,
+  topaz, ruby (back), aqua, green, topaz, sapphire, pink, green, amethyst.
+- **Crosses on the band**: a 0.47 in aqua square in the centre. Each arm has a row of
+  three 0.31 in squares: aqua, ruby, aqua on the top and side arms, and aqua, sapphire,
+  aqua on the bottom arm.
+- **Fleurs-de-lis**: a 0.31 in round in the centre (garnet on two, sapphire on the other
+  two), with four 6.35 mm and eight 4 mm rhinestones on the petals and foot.
+- **Arches**: each half-arch has five clusters. Three are quatrefoils (a 4 mm rhinestone
+  with four 6.35 mm ones round it) and two are ovals: green lower and sapphire upper on
+  the side arches, green lower and amethyst upper on the front and back arches.
+- **Monde**: eight 4 mm rhinestones round the belt.
+- **Top cross**, each face: a clear 0.39 in round in the centre, a 6.35 mm rhinestone on
+  each arm and two 4 mm ones at each arm tip.
 
 The real crown has 444 stones, mostly pale aquamarines and white topazes with a few
-strong colours, which is why most of the list is aqua and clear.
+strong colours, which is why most of the list is clear.
 
 ![Band and cross](preview/detail_band_and_cross.png)
 ![Fleur-de-lis](preview/detail_fleur_de_lis.png)
@@ -186,8 +193,10 @@ gluing if you would like cleaner colour edges at the joints.
    result.
 3. The real settings are enamelled white and red. Picking out the raised mounts round
    the stones in white, with touches of red, adds a lot of realism.
-4. Glue the stones in after painting. Use a clear gem or jewellery glue. Superglue fogs
-   acrylic stones.
+4. Glue the stones in after painting: a small dot of glue in the pocket, then drop the
+   stone in. Gel superglue works. Use very little, because the fumes from a large blob can
+   leave a white haze on acrylic gems and gloss paint. Clear gem glue does not haze but
+   grabs more slowly.
 5. Ermine band: white, with the fourteen raised tails painted black. Or cover the ring in
    white faux fur and add black tufts.
 6. Cap: a dome of purple velvet inside the frame, stuffed or over a foam former, tucked
@@ -200,7 +209,7 @@ behind, or cut it out with a craft knife.
 ## A soft ermine band instead of the printed one
 
 Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take about
-395 g of filament.
+390 g of filament.
 
 - **Fur**: white short-pile faux fur, a strip about 80 cm x 10 cm.
 - **Core**: 20 mm soft foam cord (backer rod). About 62 cm is used, so buy 1 m.
@@ -223,13 +232,21 @@ Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take a
 - Each part was sliced without supports and the toolpaths checked layer by layer for
   plastic starting in mid-air. Nothing reaches more than about 1.6 mm beyond the layer
   below, apart from the short bridge over the pin hole in the monde.
-- **Not done**: a physical test print. Check the coupon and dry-fit the small parts
-  before committing to the 10-hour coronet.
+- Every jewel pocket was checked for at least 0.4 mm of plastic all round it.
+- **Not done**: a physical test print, or a trial of real stones in the pockets. The
+  pocket sizes come from the sizes the sellers list. Check the coupon with your stones and
+  dry-fit the small parts before committing to the 10-hour coronet.
 
 ## Where it differs from the real crown
 
 - 350 jewel pockets instead of 444 stones. The smallest stones and the enamel detail of
   the mounts are simplified so the pockets take standard craft-stone sizes.
+- The stones are the sizes that could be bought, so some are smaller than true scale:
+  the cross centres and the square band stones are 11.9 mm where true scale is about 16
+  and 14 mm, the arch ovals are 9.7 x 13.7 mm where true scale is about 13 x 18 mm, and
+  a few 5 mm places take 4 mm rhinestones. The mounts and the stone positions are still
+  at true scale, so those stones have a wider gold rim round them.
+- All the small stones are clear, where the real crown mixes pale blue and white.
 - The front and back arch shape is inferred, as noted above.
 - The inside of the band is about 148 x 198 mm (143 x 193 mm with the ermine band
   fitted). It is a display piece and sits on top of the head rather than down over it.
@@ -244,9 +261,9 @@ python3 generate_crown.py
 ```
 
 This rewrites `stl/`, `preview/report.json` and `jewel_schedule.md` in a few seconds.
-The main dimensions are constants at the top of the script: `POCKET_CLR` for stone fit,
-`CLR` for joint fit, `AX` and `AY` for the band size. Stone sizes are in the `STONES`
-table.
+The main dimensions are constants at the top of the script: `POCKET_EXTRA` for stone fit,
+`CLR` for joint fit, `AX` and `AY` for the band size. Stone and pocket sizes are in the
+`STONES` table.
 
 ## Sources
 
