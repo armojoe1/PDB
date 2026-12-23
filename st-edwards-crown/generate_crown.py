@@ -683,7 +683,8 @@ def build_arch(long_axis, cross_plaque):
     # bead rows
     r = ARCH_BEAD_D / 2
     nb = int((L - 7.0) / 6.9)
-    sb = 4.5 + np.arange(nb + 1) * (L - 7.0) / nb
+    # the bead rows end 0.8 mm earlier than the strip, so the last bead clears the edge of the hub plate
+    sb = 4.5 + np.arange(nb + 1) * (L - 7.8) / nb
     sph = Manifold.sphere(r, 20)
     for t in (-(hw - 3.4), hw - 3.4):
         for sv in sb:

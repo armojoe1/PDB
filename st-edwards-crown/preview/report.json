@@ -15,12 +15,12 @@
   {
    "name": "02_arch_side_x2",
    "size": [
-    100.9,
+    100.8,
     88.3,
     40.0
    ],
    "volume_cm3": 30.8,
-   "tris": 17918,
+   "tris": 17844,
    "pieces": 1,
    "ok": true
   },
@@ -28,11 +28,11 @@
    "name": "03_arch_front_back_x2",
    "size": [
     125.9,
-    88.2,
+    88.1,
     40.0
    ],
    "volume_cm3": 35.2,
-   "tris": 19458,
+   "tris": 19492,
    "pieces": 1,
    "ok": true
   },
