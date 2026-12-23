@@ -483,7 +483,20 @@ def notched_plaque(outline, z_back, z_front, web=0.6, step=0.3):
 BAND_CROSS = dict(c=12.5, top=(20.5, 32.3), side=(25.0, 20.75), bottom=(20.0, 32.3))
 
 
-def band_cross_flat(pk, s0):
+# Stones of the four crosses pattee on the band, by station (0 = front, 4 = on your right as
+# you face the front, i.e. the wearer's left, 8 = back, 12 = the wearer's right).  Each
+# entry is (centre, top arm, left arm, right arm, bottom arm), the cross seen from outside;
+# an arm's colour is its middle stone, between two aqua ones.  Read off the BBC's 3D model
+# of the crown (see README, Sources); its light blue stones are taken as sapphire.
+CROSS_COLOURS = {
+    0: ("aqua", "ruby", "ruby", "ruby", "sapphire"),
+    4: ("green", "green", "amethyst", "green", "amethyst"),
+    8: ("aqua", "sapphire", "green", "green", "ruby"),
+    12: ("amethyst", "ruby", "sapphire", "green", "sapphire"),
+}
+
+
+def band_cross_flat(pk, s0, colours):
     """Cross pattee in flat design space, centred at x = 0, y = CROSS_CY."""
     g = BAND_CROSS
     c = g["c"]
@@ -508,13 +521,15 @@ def band_cross_flat(pk, s0):
     def fr(x, y):
         return band_frame(s0 + x, CROSS_CY + y, PLQ_FRONT, lean=True)
 
-    pk.add("SQ12", "aqua", fr(0, 0), 0.1, "cross pattee centre")
-    for i, col in zip((-1, 0, 1), ("aqua", "ruby", "aqua")):
-        pk.add("SQ8", col, fr(i * 9.0, ty), 0.3, "cross pattee arm")
-        pk.add("SQ8", col, fr(sx, i * 9.0), 0.3, "cross pattee arm")
-        pk.add("SQ8", col, fr(-sx, i * 9.0), 0.3, "cross pattee arm")
-    for i, col in zip((-1, 0, 1), ("aqua", "sapphire", "aqua")):
-        pk.add("SQ8", col, fr(i * 9.0, -ty), 0.3, "cross pattee arm")
+    centre, top, left, right, bottom = colours
+    pk.add("SQ12", centre, fr(0, 0), 0.1, "cross pattee centre")
+    # +x in the flat design runs to the right as the cross is seen from outside
+    for i in (-1, 0, 1):
+        pk.add("SQ8", top if i == 0 else "aqua", fr(i * 9.0, ty), 0.3, "cross pattee arm")
+        pk.add("SQ8", right if i == 0 else "aqua", fr(sx, i * 9.0), 0.3, "cross pattee arm")
+        pk.add("SQ8", left if i == 0 else "aqua", fr(-sx, i * 9.0), 0.3, "cross pattee arm")
+    for i in (-1, 0, 1):
+        pk.add("SQ8", bottom if i == 0 else "aqua", fr(i * 9.0, -ty), 0.3, "cross pattee arm")
     return flat
 
 
@@ -617,7 +632,7 @@ def build_coronet():
 
     plaques = {}
     for k in (0, 4, 8, 12):
-        plaques[k] = warp_to_band(band_cross_flat(pk, k_s(k)), k_s(k), True)
+        plaques[k] = warp_to_band(band_cross_flat(pk, k_s(k), CROSS_COLOURS[k]), k_s(k), True)
     for k, col in zip((2, 6, 10, 14), ("garnet", "sapphire", "garnet", "sapphire")):
         plaques[k] = warp_to_band(fleur_flat(pk, k_s(k), col), k_s(k), True)
     solids += list(plaques.values())

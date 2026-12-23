@@ -141,9 +141,20 @@ little room, so paint the coupon and try the stones again before you paint the c
   Square and rectangular centres alternate. Starting at the front and going round to your
   right as you face the crown: emerald, aqua, green, pink, sapphire, amethyst, emerald,
   topaz, ruby (back), aqua, green, topaz, sapphire, pink, green, amethyst.
-- **Crosses on the band**: a 0.47 in aqua square in the centre. Each arm has a row of
-  three 0.31 in squares: aqua, ruby, aqua on the top and side arms, and aqua, sapphire,
-  aqua on the bottom arm.
+- **Crosses on the band**: a 0.47 in square in the centre and a row of three 0.31 in
+  squares on each arm. The two outer stones of every row are aqua. The centre stone and
+  the middle stone of each row differ from cross to cross, as on the real crown. Left and
+  right are as you look at that cross from outside:
+
+  | Cross | Centre | Top arm | Left arm | Right arm | Bottom arm |
+  |---|---|---|---|---|---|
+  | Front | aqua | ruby | ruby | ruby | sapphire |
+  | Wearer's left side (on your right as you face the front) | green | green | amethyst | green | amethyst |
+  | Back | aqua | sapphire | green | green | ruby |
+  | Wearer's right side | amethyst | ruby | sapphire | green | sapphire |
+
+  That makes 32 aqua, 5 ruby, 5 green, 4 sapphire and 2 amethyst of the 0.31 in squares,
+  and 2 aqua, 1 green and 1 amethyst of the 0.47 in squares.
 - **Fleurs-de-lis**: a 0.31 in round in the centre (garnet on two, sapphire on the other
   two), with four 6.35 mm and eight 4 mm rhinestones on the petals and foot.
 - **Arches**: each half-arch has five clusters. Three are quatrefoils (a 4 mm rhinestone
@@ -157,6 +168,7 @@ The real crown has 444 stones, mostly pale aquamarines and white topazes with a 
 strong colours, which is why most of the list is clear.
 
 ![Band and cross](preview/detail_band_and_cross.png)
+![The four crosses on the band](preview/detail_four_crosses.png)
 ![Fleur-de-lis](preview/detail_fleur_de_lis.png)
 ![Arches, monde and top cross](preview/detail_arches_monde_cross.png)
 
@@ -197,8 +209,8 @@ gluing if you would like cleaner colour edges at the joints.
    stone in. Gel superglue works. Use very little, because the fumes from a large blob can
    leave a white haze on acrylic gems and gloss paint. Clear gem glue does not haze but
    grabs more slowly.
-5. Ermine band: white, with the fourteen raised tails painted black. Or cover the ring in
-   white faux fur and add black tufts.
+5. Ermine band, if you print it: white, with the fourteen raised tails painted black. For
+   a soft band of faux fur, see the next section.
 6. Cap: a dome of purple velvet inside the frame, stuffed or over a foam former, tucked
    down inside the band.
 
@@ -211,19 +223,56 @@ behind, or cut it out with a craft knife.
 Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take about
 390 g of filament.
 
-- **Fur**: white short-pile faux fur, a strip about 80 cm x 10 cm.
-- **Core**: 20 mm soft foam cord (backer rod). About 62 cm is used, so buy 1 m.
-- **Tails**: fourteen small tufts cut from a 10 cm square of black faux fur.
-- **Making it**: sew the strip round the cord so its two long edges meet as a flap, join
-  the ends at the back, and glue the tufts on with fabric glue.
-- **Fitting**: the flap goes up inside the gold band and is glued there, and the band's
-  rim rests on the roll.
-- **Height**: with a 20 mm cord the crown stands about 295 mm tall, 7 mm under the real
-  302 mm. How far fur and foam squash is a guess. A 25 mm cord with a 12 cm wide strip
-  would bring it to about 300 mm, but the roll then stands about 5 mm further out all
-  round.
-- **Opening**: the foam sits about 4 mm inside the gold band on each side, so the opening
-  at the roll is about 140 x 190 mm until the foam gives.
+The soft band is a white faux-fur scarf with black spots, about 85 cm x 10 cm, of the
+kind sold as a fur collar. It is rolled up along its length so that it pads the rim, and
+its own spots stand in for the ermine tails. Fabric glue and masking tape are all else it
+needs.
+
+1. **Roll it.** Lay the scarf fur side down. Roll one long edge in towards the other, fur
+   outside, into a soft roll about 2 cm thick. Stop when a flat flap about 3 cm wide is
+   left along the other edge.
+2. **Fix the roll.** Run fabric glue along the seam where the roll meets the flap and pin
+   it until it sets. A few big stitches do the same job.
+3. **Wrap it.** With the velvet cap already in, stand the crown on the roll. The roll sits
+   under the rim and the flap goes up inside the gold band, over the cap's edge. Start at
+   the back, tape the flap in place as you go, and cut the scarf where the ends meet.
+   About 64 cm is used. Snip only the backing, from behind, so the pile stays long.
+4. **Try it on** with the tape still holding it. The fur should grip gently all round.
+   - If it pinches at the temples, snip the flap away for a hand's width at each side.
+   - If it is loose, fold the flap double.
+   - If the crown sits too high, unroll the scarf a little to thin the roll.
+5. **Glue it.** Peel the flap back a hand's width at a time, glue it to the inside of the
+   band, and glue the two ends of the roll together. Brush the pile down so the bottom
+   row of gold beads shows.
+
+**Why it is rolled and not just folded in half.** Folded once, either both halves go up
+inside the band or 5 cm of fur hangs below it. Two layers inside leave about 52 to 54 cm
+round the inside once squashed flat, which is too tight for most heads. So one layer goes
+inside and the rest is rolled up under the rim, where it is free to give.
+
+**Fit.** The sizes below assume the scarf squashes to about 3.5 mm a layer and has a pile
+about 2 cm long. Both are guesses until the scarf is in hand, which is why step 4 comes
+before the glue.
+
+| Round the inside | Opening | Distance round |
+|---|---|---|
+| Gold band alone | 148 x 198 mm | 58.1 cm |
+| Flap and cap edge, pressed flat | 139 x 189 mm | 55.2 cm |
+| Fur roll, pressed flat | 137 x 187 mm | 54.6 cm |
+| Fur roll, pile standing | 119 x 169 mm | 49 cm |
+
+A 54 cm (21.25 in) head falls between the last two rows, so the pile should hold it
+without the roll being squashed hard. The band is longer and narrower than most heads, so
+the sides are where it will feel tight first.
+
+**Height.** On a table the rim stands about 22 mm up, so the crown is about 295 mm tall.
+Lifted or worn, the pile hangs about 9 mm lower, which makes it about 305 mm overall,
+against 302 mm for the real crown. Across the fur the base is about 20 x 25 cm. A roll of
+fur squashes more than foam, so the table height is the least certain of these.
+
+**Look.** The scarf has spots scattered all over it. Real ermine has a few evenly
+spaced black tails, so this band reads as spotted fur rather than ermine. For a firmer,
+rounder band, roll the scarf round a length of soft cord.
 
 ## Checks carried out
 
@@ -248,9 +297,9 @@ Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take a
   at true scale, so those stones have a wider gold rim round them.
 - All the small stones are clear, where the real crown mixes pale blue and white.
 - The front and back arch shape is inferred, as noted above.
-- The inside of the band is about 148 x 198 mm (143 x 193 mm with the ermine band
-  fitted). It is a display piece and sits on top of the head rather than down over it.
-  Add foam pads inside if you want to wear it.
+- The inside of the band is about 148 x 198 mm (143 x 193 mm with the printed ermine
+  band fitted). With that band it is a display piece and sits on top of the head rather
+  than down over it. The soft fur band above is the one to make if you want to wear it.
 - The velvet cap is not a printed part.
 
 ## Changing the design
@@ -270,3 +319,6 @@ The main dimensions are constants at the top of the script: `POCKET_EXTRA` for s
 - [St Edward's Crown - Wikipedia](https://en.wikipedia.org/wiki/St_Edward%27s_Crown)
 - [St Edward's Crown - Royal Collection Trust, RCIN 31700](https://www.rct.uk/collection/31700)
 - [Saint Edward's Crown photograph - Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saint_Edward%27s_Crown.jpg)
+- [St Edward's Crown in 3D - BBC News](https://www.bbc.co.uk/news/resources/idt-5136bea2-40b8-45bf-83be-e06babcbc2bf),
+  used for the stone colours of the four crosses on the band. Its light blue stones are
+  taken as sapphire here.
