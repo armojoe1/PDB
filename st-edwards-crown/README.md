@@ -1,6 +1,6 @@
 # St Edward's Crown - full-size printable replica kit
 
-A 1:1 scale replica of St Edward's Crown, split into parts that fit a Bambu Lab P1S
+A 1:1 scale replica of St Edward's Crown, split into parts that fit a Bambu Lab P2S
 (256 x 256 x 256 mm), slot together without tools, and have 350 flat-floored pockets
 sized so the stones on the shopping list drop straight in and are glued. Print it in
 plain plastic, paint it, then set the stones.
@@ -68,7 +68,7 @@ Gold parts together: about 17 hours and 385 g. With the ermine band and the test
 coupon: about 21.5 hours and 540 g, so one 1 kg spool is plenty.
 
 Times and weights come from a test slice in PrusaSlicer with speeds set close to the
-P1S defaults. Bambu Studio will give somewhat different numbers.
+P2S defaults. Bambu Studio will give somewhat different numbers.
 
 - **Coronet** - the band, four crosses pattee and four fleurs-de-lis in one piece, so
   there are no seams round the band.
@@ -320,7 +320,7 @@ rounder band, roll the scarf round a length of soft cord.
 
 ## Checks carried out
 
-- Every STL is a single watertight solid and fits the P1S with room to spare.
+- Every STL is a single watertight solid and fits the P2S with room to spare.
 - The assembled model was checked for clashes between parts: none beyond rounding error.
 - Each part was sliced without supports and the toolpaths checked layer by layer for
   plastic starting in mid-air. Nothing reaches more than about 1.6 mm beyond the layer

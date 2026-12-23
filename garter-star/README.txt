@@ -5,7 +5,7 @@ Size: 125 mm across the points, 5.2 mm thick. One print in four colours, no pain
 Nothing here has been printed yet. Have someone qualified check the design before it's used.
 
 Files
-  garter-star.3mf      The whole star as one four-colour object for Bambu Studio (Bambu Lab P1S with AMS).
+  garter-star.3mf      The whole star as one four-colour object for Bambu Studio (Bambu Lab P2S with AMS).
                        Filament 1 white (star), 2 gold, 3 blue, 4 red.
   stl/1-star-white.stl   The same four colours as separate meshes, already lined up and lying on their backs.
   stl/2-gold.stl         Use these only if the 3MF does not open as one object: load all four at once and

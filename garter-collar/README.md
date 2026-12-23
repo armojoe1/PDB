@@ -14,7 +14,7 @@ printing the rest. Have someone qualified check the design before it is used.
 
 | Path | What it is |
 |---|---|
-| `print/` | Six plate files (3MF) for a Bambu Lab P1S, colours already assigned |
+| `print/` | Six plate files (3MF) for a Bambu Lab P2S, colours already assigned |
 | `stl/` | One STL per colour of each piece, for any other slicer |
 | `preview/` | Pictures of the collar, one medallion and knot, and the pendant |
 
