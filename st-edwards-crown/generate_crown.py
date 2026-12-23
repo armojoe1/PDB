@@ -244,10 +244,13 @@ def compose(a, b):
 #  - flat-back acrylic gems for the large stones, pocket = listed size + 0.2 to 0.25 mm per
 #    side (the listings give inches, so 0.31 in may be 7.9 or 8.0 mm; both fit);
 #  - flat-back glass rhinestones, 4 mm and 6.35 mm, for the small rounds, pocket = stone
-#    + 0.25 to 0.3 mm per side.
+#    + 0.25 to 0.3 mm per side;
+#  - coloured 5.1 mm rounds from the smaller gem set for the eight small stones that are
+#    coloured on the real crown (monde belt and top cross), pocket = stone + 0.2 mm per side.
 STONES = {
     # code: (description, shape, stone (w, h), pocket (w, h))
     "R4": ("flat-back clear rhinestone 4 mm", "round", (4.0, 4.0), (4.5, 4.5)),
+    "R5": ("flat-back round gem 5.1 mm (0.2 in)", "round", (5.1, 5.1), (5.5, 5.5)),
     "R6": ("flat-back clear rhinestone 6.35 mm", "round", (6.35, 6.35), (7.0, 7.0)),
     "R8": ("flat-back round gem 7.9 mm (0.31 in)", "round", (7.9, 7.9), (8.4, 8.4)),
     "R10": ("flat-back round gem 9.9 mm (0.39 in)", "round", (9.9, 9.9), (10.4, 10.4)),
@@ -276,9 +279,10 @@ def stone_outline(code, pocket=False):
 COLOURS = {
     "clear": (0.93, 0.96, 1.0), "aqua": (0.62, 0.86, 0.93), "ruby": (0.75, 0.05, 0.12),
     "sapphire": (0.10, 0.25, 0.80), "emerald": (0.02, 0.45, 0.25), "amethyst": (0.48, 0.18, 0.62),
-    "pink": (0.88, 0.30, 0.52), "green": (0.05, 0.33, 0.20), "garnet": (0.45, 0.05, 0.10),
-    "topaz": (0.95, 0.80, 0.45),
+    "pink": (0.88, 0.30, 0.52), "green": (0.05, 0.33, 0.20), "topaz": (0.95, 0.80, 0.45),
 }
+# The colours follow the BBC's 3D model of the crown (see README, Sources); the front of the
+# band also follows the reference photograph.  Its light blue stones are taken as sapphire.
 
 JEWELS = []     # dicts: part, code, colour, where, world transform (assembled)
 
@@ -294,7 +298,8 @@ class Pockets:
 
     def add(self, code, colour, tf, floor, where, rot=0.0):
         """tf: 3x4 local frame (x right, y up, z outward) on the surface.
-        floor: pocket floor height above the frame origin."""
+        floor: pocket floor height above the frame origin.
+        colour: a name, or one name per copy of a part that is printed twice."""
         outline = stone_outline(code, pocket=True)
         if rot:
             outline = outline.rotate(rot)
@@ -390,9 +395,10 @@ def warp_to_band(man, s0, lean):
 # Band clusters
 # --------------------------------------------------------------------------
 # centre stones of the 16 band clusters, starting at the front and going round to the
-# viewer's right (front five follow the reference photograph, the rest continue the pattern)
-BAND_COLOURS = ["emerald", "aqua", "green", "pink", "sapphire", "amethyst", "emerald", "topaz",
-                "ruby", "aqua", "green", "topaz", "sapphire", "pink", "green", "amethyst"]
+# viewer's right, towards the wearer's left side (5th), the back (9th) and the wearer's
+# right side (13th)
+BAND_COLOURS = ["emerald", "aqua", "green", "pink", "emerald", "aqua", "topaz", "green",
+                "emerald", "topaz", "aqua", "clear", "ruby", "pink", "green", "amethyst"]
 
 
 # Half-size of the window the eight small stones are laid out round, and of the mount's
@@ -633,7 +639,8 @@ def build_coronet():
     plaques = {}
     for k in (0, 4, 8, 12):
         plaques[k] = warp_to_band(band_cross_flat(pk, k_s(k), CROSS_COLOURS[k]), k_s(k), True)
-    for k, col in zip((2, 6, 10, 14), ("garnet", "sapphire", "garnet", "sapphire")):
+    # the fleur-de-lis at station 14 is the one at the front on the wearer's right
+    for k, col in zip((2, 6, 10, 14), ("ruby", "ruby", "ruby", "sapphire")):
         plaques[k] = warp_to_band(fleur_flat(pk, k_s(k), col), k_s(k), True)
     solids += list(plaques.values())
     man = pk.cut(union(solids))
@@ -746,7 +753,10 @@ def build_arch(long_axis, cross_plaque):
             solids.append(sph.translate(tuple(f[:, 3])))
 
     # jewel clusters
-    colours_big = ("green", "amethyst") if long_axis else ("green", "sapphire")
+    # (lower, upper) oval.  A half-arch is printed twice, so a colour may be a pair: for the
+    # side arch (wearer's left, wearer's right), for the long arch (back, front).
+    lower = ("amethyst", "emerald") if long_axis else ("ruby", "emerald")
+    colours_big = (lower, "emerald")
     plan = [(0.125, "Q"), (0.315, "B"), (0.505, "Q"), (0.69, "B"), (0.865, "Q")]
     nbig = 0
     for frac, kind in plan:
@@ -831,7 +841,13 @@ def build_monde():
         ez = np.array([math.cos(a), math.sin(a), 0.0])
         ex = np.array([-math.sin(a), math.cos(a), 0.0])
         ey = np.cross(ez, ex)
-        pk.add("R4", "clear", tf_from_axes(o, ex, ey, ez), -1.1, "monde belt")
+        # the four stones facing front, back and sides are coloured: i = 0 is the wearer's
+        # left side, 2 the back, 4 the wearer's right side, 6 the front
+        if i % 2 == 0:
+            pk.add("R5", "green" if i % 4 == 0 else "ruby", tf_from_axes(o, ex, ey, ez), -1.1,
+                   "monde belt, front, back and sides")
+        else:
+            pk.add("R4", "clear", tf_from_axes(o, ex, ey, ez), -1.1, "monde belt")
     man = pk.cut(man)
     top = cz + R + 1.5
     man -= Manifold.cube((12.4, 6.9, 12.0), True).translate((0, 0, top - 10.5 + 6.0 - 0.5))
@@ -880,8 +896,13 @@ def build_top_cross_half():
         return np.array([[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, TC_T]], dtype=np.float64)
 
     pk.add("R10", "clear", fr(0, 0), -0.4, "top cross centre")
-    for p in arm_pos:
-        pk.add("R6", "clear", fr(*p), -0.4, "top cross arm")
+    # The side arms carry coloured stones.  The half is printed twice, so each colour is a
+    # pair (front face, back face); +x is the wearer's left on the front face and the
+    # wearer's right on the back face.
+    for p in arm_pos[:2]:
+        pk.add("R6", "clear", fr(*p), -0.4, "top cross top and bottom arm")
+    pk.add("R5", ("ruby", "green"), fr(*arm_pos[2]), -0.4, "top cross side arm")
+    pk.add("R5", ("ruby", "ruby"), fr(*arm_pos[3]), -0.4, "top cross side arm")
     for sx in (1, -1):
         for sy in (1, -1):
             pk.add("R4", "clear", fr(sx * 9.2, sy * 19.5), -1.1, "top cross arm tip")
@@ -1085,18 +1106,23 @@ def main():
 
     gems = {}
 
-    def add_gems(pk, tf=None):
+    def add_gems(pk, tf=None, copy=0):
         for col, g in pk.gems:
+            if not isinstance(col, str):
+                col = col[copy]
             gems.setdefault(col, []).append(g if tf is None else g.transform(tf))
 
     add_gems(pk_cor)
-    add_gems(pk_as)
-    add_gems(pk_as, rot_z(180))
-    add_gems(pk_al, rot_z(90))
-    add_gems(pk_al, rot_z(-90))
+    add_gems(pk_as)                                     # wearer's left
+    add_gems(pk_as, rot_z(180), 1)                      # wearer's right
+    add_gems(pk_al, rot_z(90))                          # back
+    add_gems(pk_al, rot_z(-90), 1)                      # front
     add_gems(pk_m)
-    add_gems(pk_tc, top_cross_tf(True, tc_base))
-    add_gems(pk_tc, top_cross_tf(False, tc_base))
+    add_gems(pk_tc, top_cross_tf(True, tc_base))        # front face
+    add_gems(pk_tc, top_cross_tf(False, tc_base), 1)    # back face
+    for old in os.listdir(out_prev):
+        if old.startswith("gems_") and old[5:-4] not in gems:
+            os.remove(os.path.join(out_prev, old))
     for col, lst in gems.items():
         write_stl(os.path.join(out_prev, f"gems_{col}.stl"), union(lst))
 
@@ -1131,9 +1157,12 @@ def main():
     table = {}
     where = {}
     for j in JEWELS:
-        key = (j["code"], j["colour"])
-        table[key] = table.get(key, 0) + mult[j["part"]]
-        where.setdefault(key, set()).add(j["where"])
+        cols = [j["colour"]] * mult[j["part"]] if isinstance(j["colour"], str) else j["colour"]
+        assert len(cols) == mult[j["part"]]
+        for col in cols:
+            key = (j["code"], col)
+            table[key] = table.get(key, 0) + 1
+            where.setdefault(key, set()).add(j["where"])
     by_code = {}
     for (code, col), n in table.items():
         by_code.setdefault(code, {})[col] = n

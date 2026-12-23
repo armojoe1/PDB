@@ -54,7 +54,7 @@ on the real crown and is not one of the printed parts.
 
 | File | Print | Size on the bed (mm) | Layer | Time | Filament |
 |---|---|---|---|---|---|
-| `00_jewel_test_coupon.stl` | 1, first | 112 x 24 x 3 | 0.20 | 14 min | 7 g |
+| `00_jewel_test_coupon.stl` | 1, first | 122 x 24 x 3 | 0.20 | 15 min | 8 g |
 | `01_coronet_x1.stl` | 1 | 167 x 217 x 106 | 0.16 | 10 h 34 min | 220 g |
 | `02_arch_side_x2.stl` | 2 | 101 x 88 x 40 | 0.20 | 1 h 10 min each | 29 g each |
 | `03_arch_front_back_x2.stl` | 2 | 126 x 88 x 40 | 0.20 | 1 h 17 min each | 33 g each |
@@ -81,7 +81,7 @@ P1S defaults. Bambu Studio will give somewhat different numbers.
 - **Pin** - a short dowel joining the monde to the hub.
 - **Ermine band** - the white fur roll the crown sits on. Optional: print it, or make a
   soft one from faux fur (sizes below).
-- **Test coupon** - one pocket of each of the eight stone sizes, in the order of the table
+- **Test coupon** - one pocket of each of the nine stone sizes, in the order of the table
   under Jewels, for checking the fit of your stones before the long print.
 
 ## Print settings (Bambu Studio)
@@ -109,8 +109,9 @@ real settings. All the stones are **flat-back**: clear glass rhinestones for the
 
 | Stone | Size as sold | Pocket (mm) | Need | Where |
 |---|---|---|---|---|
-| Clear flat-back rhinestone | 4 mm (SS16) | 4.5 round | 196 | band clusters, arch quatrefoils, fleurs-de-lis, monde belt, top cross arm tips |
-| Clear flat-back rhinestone | 6.35 mm (SS30) | 7.0 round | 72 | arch quatrefoils, fleurs-de-lis, top cross arms |
+| Clear flat-back rhinestone | 4 mm (SS16) | 4.5 round | 192 | band clusters, arch quatrefoils, fleurs-de-lis, monde belt (4), top cross arm tips |
+| Round gem | 0.2 in (5.1 mm) | 5.5 round | 8 | monde belt at the front, back and sides (4), top cross side arms (4) |
+| Clear flat-back rhinestone | 6.35 mm (SS30) | 7.0 round | 68 | arch quatrefoils, fleurs-de-lis, top cross top and bottom arms |
 | Round gem | 0.31 in (7.9 mm) | 8.4 round | 4 | fleur-de-lis centres |
 | Round gem | 0.39 in (9.9 mm) | 10.4 round | 2 | top cross centre, one each face |
 | Square gem | 0.31 in (7.9 mm) | 8.4 x 8.4 | 48 | arms of the four crosses |
@@ -121,13 +122,16 @@ real settings. All the stones are **flat-back**: clear glass rhinestones for the
 
 - The rhinestones are the plain round foil-backed kind. Buy a few spares of both sizes.
 - The 0.47 in squares, the rectangles and the ovals come from the mixed gem set with
-  0.47 in rounds and squares. The 0.31 in squares and the 0.31 in and 0.39 in rounds come
-  from the mixed set with 0.39 in rounds.
+  0.47 in rounds and squares. The 0.31 in squares and the 0.2 in, 0.31 in and 0.39 in
+  rounds come from the mixed set with 0.39 in rounds.
+- The eight 0.2 in rounds are the only small stones that are coloured. A 4 mm rhinestone
+  can be glued in their pockets instead if you would sooner keep them clear.
 - Mixed sets hold only so many of each shape. The crosses need 48 of the 0.31 in squares
   and the band and crosses need 12 of the 0.47 in squares, so count what one set holds
   before ordering and buy as many sets as it takes.
-- Suggested colours for the large stones are in `jewel_schedule.md` and below. Use the
-  nearest colours your sets give you.
+- The colour of every coloured stone is in `jewel_schedule.md` and below. Use the nearest
+  colours your sets give you. Where a set runs short of a colour in one shape, keep the
+  right colours at the front and use the nearest colour further round.
 
 **Print the test coupon first.** Listing sizes are rounded and stones vary by a few tenths
 of a millimetre. Drop each kind of stone into its coupon pocket. If any are tight, raise
@@ -137,10 +141,28 @@ little room, so paint the coupon and try the stones again before you paint the c
 
 ### Where the colours go
 
+The colours follow the BBC's 3D model of the real crown (see Sources). The front of the
+band was also checked against the photograph. The back and the sides come from the BBC
+model alone.
+
+The names stand for the colours in the mixed sets: ruby is red, amethyst is purple,
+sapphire is blue, aqua is pale blue, topaz is yellow or amber, and emerald and green are
+both greens. On the BBC model the 3rd, 8th and 15th band stones are a lighter, bluer
+green, and all the other green stones are one deep green. If your sets give a teal, use
+it for those three.
+
 - **Band**: sixteen clusters, each a large centre stone ringed by eight 4 mm rhinestones.
-  Square and rectangular centres alternate. Starting at the front and going round to your
-  right as you face the crown: emerald, aqua, green, pink, sapphire, amethyst, emerald,
-  topaz, ruby (back), aqua, green, topaz, sapphire, pink, green, amethyst.
+  The odd-numbered centres are 0.47 in squares and the even-numbered ones are rectangles.
+  Starting at the front and going round to your right as you face the crown:
+
+  | 1 front | 2 | 3 | 4 | 5 wearer's left side | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|
+  | emerald | aqua | green | pink | emerald | aqua | topaz | green |
+
+  | 9 back | 10 | 11 | 12 | 13 wearer's right side | 14 | 15 | 16 |
+  |---|---|---|---|---|---|---|---|
+  | emerald | topaz | aqua | clear | ruby | pink | green | amethyst |
+
 - **Crosses on the band**: a 0.47 in square in the centre and a row of three 0.31 in
   squares on each arm. The two outer stones of every row are aqua. The centre stone and
   the middle stone of each row differ from cross to cross, as on the real crown. Left and
@@ -155,14 +177,30 @@ little room, so paint the coupon and try the stones again before you paint the c
 
   That makes 32 aqua, 5 ruby, 5 green, 4 sapphire and 2 amethyst of the 0.31 in squares,
   and 2 aqua, 1 green and 1 amethyst of the 0.47 in squares.
-- **Fleurs-de-lis**: a 0.31 in round in the centre (garnet on two, sapphire on the other
-  two), with four 6.35 mm and eight 4 mm rhinestones on the petals and foot.
+- **Fleurs-de-lis**: a 0.31 in round in the centre, with four 6.35 mm and eight 4 mm
+  rhinestones on the petals and foot. The centre is sapphire on the fleur-de-lis at the
+  front on the wearer's right (on your left as you face the front) and ruby on the other
+  three.
 - **Arches**: each half-arch has five clusters. Three are quatrefoils (a 4 mm rhinestone
-  with four 6.35 mm ones round it) and two are ovals: green lower and sapphire upper on
-  the side arches, green lower and amethyst upper on the front and back arches.
-- **Monde**: eight 4 mm rhinestones round the belt.
+  with four 6.35 mm ones round it) and two are ovals. The upper oval is emerald on every
+  half-arch. The lower oval is emerald on the front arch, ruby on the wearer's left arch,
+  amethyst on the back arch and emerald on the wearer's right arch.
+- **Monde**: eight stones round the belt. The four that face the front, the back and the
+  sides are 0.2 in rounds: ruby at the front and back, green at both sides. The four
+  between them are 4 mm rhinestones.
 - **Top cross**, each face: a clear 0.39 in round in the centre, a 6.35 mm rhinestone on
-  each arm and two 4 mm ones at each arm tip.
+  the top and bottom arms, a 0.2 in round on each side arm and two 4 mm rhinestones at
+  each arm tip. The side arm stones are both ruby on the front face. On the back face
+  the one on the wearer's left arm is ruby and the one on the wearer's right arm is green.
+
+What the stones bought could not match:
+
+- The small amber stone near the top of each arch has no pocket.
+- The odd coloured small stone on a fleur-de-lis petal stays a clear rhinestone, like
+  every small stone apart from the eight 0.2 in rounds.
+- Each pocket keeps the shape the kit was drawn with. Where the real stone is another
+  shape, the colour is matched and the shape is not: some band stones are ovals, the
+  upper arch stones are rectangles and two of the fleur-de-lis centres are squares.
 
 The real crown has 444 stones, mostly pale aquamarines and white topazes with a few
 strong colours, which is why most of the list is clear.
@@ -295,7 +333,8 @@ rounder band, roll the scarf round a length of soft cord.
   and 14 mm, the arch ovals are 9.7 x 13.7 mm where true scale is about 13 x 18 mm, and
   a few 5 mm places take 4 mm rhinestones. The mounts and the stone positions are still
   at true scale, so those stones have a wider gold rim round them.
-- All the small stones are clear, where the real crown mixes pale blue and white.
+- All the small stones but eight are clear, where the real crown mixes pale blue and
+  white.
 - The front and back arch shape is inferred, as noted above.
 - The inside of the band is about 148 x 198 mm (143 x 193 mm with the printed ermine
   band fitted). With that band it is a display piece and sits on top of the head rather
@@ -320,5 +359,4 @@ The main dimensions are constants at the top of the script: `POCKET_EXTRA` for s
 - [St Edward's Crown - Royal Collection Trust, RCIN 31700](https://www.rct.uk/collection/31700)
 - [Saint Edward's Crown photograph - Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saint_Edward%27s_Crown.jpg)
 - [St Edward's Crown in 3D - BBC News](https://www.bbc.co.uk/news/resources/idt-5136bea2-40b8-45bf-83be-e06babcbc2bf),
-  used for the stone colours of the four crosses on the band. Its light blue stones are
-  taken as sapphire here.
+  used for the stone colours. Its light blue stones are taken as sapphire here.

@@ -56,7 +56,7 @@
     51.0
    ],
    "volume_cm3": 40.7,
-   "tris": 11666,
+   "tris": 11650,
    "pieces": 1,
    "ok": true
   },
@@ -67,8 +67,8 @@
     71.8,
     6.5
    ],
-   "volume_cm3": 6.5,
-   "tris": 5186,
+   "volume_cm3": 6.6,
+   "tris": 5058,
    "pieces": 1,
    "ok": true
   },
@@ -99,12 +99,12 @@
   {
    "name": "00_jewel_test_coupon",
    "size": [
-    111.9,
+    121.9,
     24.0,
     3.0
    ],
-   "volume_cm3": 7.0,
-   "tris": 1020,
+   "volume_cm3": 7.6,
+   "tris": 1148,
    "pieces": 1,
    "ok": true
   }
@@ -120,28 +120,32 @@
   "beads_per_row": 87
  },
  "jewels": {
-  "SQ12:emerald": 2,
-  "R4:clear": 196,
+  "SQ12:emerald": 3,
+  "R4:clear": 192,
   "RC10x14:aqua": 2,
-  "SQ12:green": 4,
+  "SQ12:green": 3,
   "RC10x14:pink": 2,
-  "SQ12:sapphire": 2,
-  "RC10x14:amethyst": 2,
-  "RC10x14:topaz": 2,
+  "SQ12:topaz": 1,
+  "RC10x14:green": 1,
+  "RC10x14:topaz": 1,
+  "SQ12:aqua": 3,
+  "RC10x14:clear": 1,
   "SQ12:ruby": 1,
-  "SQ12:aqua": 2,
+  "RC10x14:amethyst": 1,
   "SQ8:aqua": 32,
   "SQ8:ruby": 5,
   "SQ8:sapphire": 4,
   "SQ8:green": 5,
   "SQ8:amethyst": 2,
   "SQ12:amethyst": 1,
-  "R8:garnet": 2,
-  "R6:clear": 72,
-  "R8:sapphire": 2,
-  "OV10x14:green": 4,
-  "OV10x14:sapphire": 2,
-  "OV10x14:amethyst": 2,
+  "R8:ruby": 3,
+  "R6:clear": 68,
+  "R8:sapphire": 1,
+  "OV10x14:ruby": 1,
+  "OV10x14:emerald": 6,
+  "OV10x14:amethyst": 1,
+  "R5:green": 3,
+  "R5:ruby": 5,
   "R10:clear": 2
  },
  "colours": {
@@ -184,11 +188,6 @@
    0.05,
    0.33,
    0.2
-  ],
-  "garnet": [
-   0.45,
-   0.05,
-   0.1
   ],
   "topaz": [
    0.95,
