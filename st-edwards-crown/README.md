@@ -78,8 +78,8 @@ P1S defaults. Bambu Studio will give somewhat different numbers.
 - **Top cross** - two identical flat halves glued back to back, so both faces have
   jewel pockets.
 - **Pin** - a short dowel joining the monde to the hub.
-- **Ermine band** - the white fur roll the crown sits on. Optional: print it, or make it
-  from faux fur.
+- **Ermine band** - the white fur roll the crown sits on. Optional: print it, or make a
+  soft one from faux fur (sizes below).
 - **Test coupon** - one pocket of each of the ten stone sizes, for checking the fit of
   your stones before the long print.
 
@@ -196,6 +196,23 @@ gluing if you would like cleaner colour edges at the joints.
 The two lower notches of each cross on the band are closed by a thin 0.6 mm web. It is
 there so the side arms print without support. Paint it purple to read as the velvet
 behind, or cut it out with a craft knife.
+
+## A soft ermine band instead of the printed one
+
+Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take about
+395 g of filament.
+
+- **Size to copy**: on the model the roll is about 32 mm tall, stands about 17 mm proud
+  of the gold band, and measures about 66 cm round its middle and 71 cm round the
+  outside.
+- **Fur**: white short-pile faux fur, a strip about 80 cm x 10 cm.
+- **Core**: soft foam about 20 mm thick and about 66 cm long, such as backer rod or pipe
+  insulation, cut to fit.
+- **Tails**: small tufts of black fur or felt, spaced evenly round the roll.
+- **Fitting**: wrap the fur round the core with the seam on the inside, join the ends at
+  the back, and glue or stitch the roll under the bottom edge of the gold band.
+
+Without the printed ring the opening stays at about 148 x 198 mm.
 
 ## Checks carried out
 
