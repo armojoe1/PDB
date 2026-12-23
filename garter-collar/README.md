@@ -14,7 +14,7 @@ printing the rest. Have someone qualified check the design before it is used.
 
 | Path | What it is |
 |---|---|
-| `print/` | Six plate files (3MF) for a Bambu Lab P2S, colours already assigned |
+| `print/` | Six plate files (3MF) for a Bambu Lab P2S, every part with its colour |
 | `stl/` | One STL per colour of each piece, for any other slicer |
 | `preview/` | Pictures of the collar, one medallion and knot, and the pendant |
 
@@ -24,14 +24,40 @@ All in PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, solid infill, plain back on t
 no supports. The plate files carry the wall and infill settings; check that your slicer
 kept them.
 
-| Plate file | Holds | Filament slots |
-|---|---|---|
-| `plate-1_...` | 9 medallions | 1 gold, 2 blue, 3 green, 4 red |
-| `plate-2_...` | 5 medallions, 4 knots | 1 gold, 2 blue, 3 green, 4 red |
-| `plate-3_...` | 9 knots | gold |
-| `plate-4_...` | 1 knot | gold |
-| `plate-5_...` | the pendant | 1 gold, 2 white, 3 green, 4 red |
-| `plate-6_...` | the pendant's 2 blue tiles | blue |
+| Plate file | Holds | Filaments | Rough time |
+|---|---|---|---|
+| `plate-1_...` | 8 medallions | 1 gold, 2 blue, 3 green, 4 red | 3 h |
+| `plate-2_...` | 6 medallions | 1 gold, 2 blue, 3 green, 4 red | 2 h 30 |
+| `plate-3_...` | 9 knots | gold | 2 h 30 |
+| `plate-4_...` | 5 knots | gold | 1 h 30 |
+| `plate-5_...` | the pendant | 1 gold, 2 white, 3 green, 4 red | 1 h |
+| `plate-6_...` | the pendant's 2 blue tiles | blue | 15 min |
+
+The times are from a test slice, so take them as a guide.
+
+### Opening a plate file in Bambu Studio
+
+Every part in these files states its own colour, the same way the crown's plate files
+do. A current Bambu Studio (version 2.9) reads the colours when a file is dragged in and
+should open its "Import Model" window, showing the pieces in gold, blue, green and red.
+Press Next, see that each colour is matched to the filament of that colour, and press
+Confirm. Do not press Skip in that window: Skip loads every piece in one colour.
+
+An older Bambu Studio, or another slicer, ignores the colours and uses the filament
+numbers in the table. Either way, check the pieces on screen before slicing. If a
+medallion is all one colour, open it in the Objects list and give each part its filament:
+medallion 1 gold, band 2 blue, leaves 3 green, petals 4 red.
+
+On the four-colour plates the slicer adds a purge tower at the back right of the bed.
+Plates 1 and 2 leave that corner empty for it.
+
+What was checked: each plate file loads without errors in Bambu Studio 2.9.2 run from
+the command line, and opens and slices for the P2S in OrcaSlicer 2.5.4 (a slicer built
+from Bambu Studio) with four filaments and no clash with the purge tower. What was not:
+the "Import Model" window of Bambu Studio itself, which is described here from Bambu
+Studio's published source, and a real print.
+
+### Why six plates
 
 One filament changer holds four colours, and the collar has five. The medallions need
 gold, blue, green and red. The pendant needs those four and white, which is one too many
@@ -40,7 +66,7 @@ two blue pieces (the rider's tunic and hat) are small tiles on plate 6 that you 
 their pockets. There is no skin-coloured filament in the set, so the rider's face, arm
 and leg are left gold.
 
-About 200 g of PLA in all, nearly all of it gold. Colour changes waste more on top.
+About 200 g of PLA in all, nearly all of it gold, counting what the colour changes waste.
 
 To use the STL files instead: load the four `medallion_*.stl` files together as one
 object with four parts (they share one origin), give each part its filament, and make
