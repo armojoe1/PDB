@@ -202,17 +202,19 @@ behind, or cut it out with a craft knife.
 Skip `08_ermine_band_optional_x1.stl`. The frame and the test coupon then take about
 395 g of filament.
 
-- **Size to copy**: on the model the roll is about 32 mm tall, stands about 17 mm proud
-  of the gold band, and measures about 66 cm round its middle and 71 cm round the
-  outside.
 - **Fur**: white short-pile faux fur, a strip about 80 cm x 10 cm.
-- **Core**: soft foam about 20 mm thick and about 66 cm long, such as backer rod or pipe
-  insulation, cut to fit.
-- **Tails**: small tufts of black fur or felt, spaced evenly round the roll.
-- **Fitting**: wrap the fur round the core with the seam on the inside, join the ends at
-  the back, and glue or stitch the roll under the bottom edge of the gold band.
-
-Without the printed ring the opening stays at about 148 x 198 mm.
+- **Core**: 20 mm soft foam cord (backer rod). About 62 cm is used, so buy 1 m.
+- **Tails**: fourteen small tufts cut from a 10 cm square of black faux fur.
+- **Making it**: sew the strip round the cord so its two long edges meet as a flap, join
+  the ends at the back, and glue the tufts on with fabric glue.
+- **Fitting**: the flap goes up inside the gold band and is glued there, and the band's
+  rim rests on the roll.
+- **Height**: with a 20 mm cord the crown stands about 295 mm tall, 7 mm under the real
+  302 mm. How far fur and foam squash is a guess. A 25 mm cord with a 12 cm wide strip
+  would bring it to about 300 mm, but the roll then stands about 5 mm further out all
+  round.
+- **Opening**: the foam sits about 4 mm inside the gold band on each side, so the opening
+  at the roll is about 140 x 190 mm until the foam gives.
 
 ## Checks carried out
 
