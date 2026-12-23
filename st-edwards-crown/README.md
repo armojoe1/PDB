@@ -14,6 +14,7 @@ on the real crown and is not one of the printed parts.
 
 | Path | What it is |
 |---|---|
+| `print/` | Four plate files (3MF) for Bambu Studio: the parts laid out on a 256 mm bed, with their walls, infill and layer height |
 | `stl/` | The nine print-ready STL files (millimetres, already lying the right way up) |
 | `jewel_schedule.md` | Shopping list of stones by shape, size and colour, with each pocket size |
 | `preview/` | Pictures: assembled views, exploded view, dimensions, print orientation |
@@ -85,6 +86,23 @@ P1S's defaults. Bambu Studio with a P2S will give somewhat different numbers.
   under Jewels, for checking the fit of your stones before the long print.
 
 ## Print settings (Bambu Studio)
+
+The quickest way is the plate files in `print/`. Each one opens in Bambu Studio as a full
+bed with the parts the right way up and their walls, infill and layer height already set:
+
+| Plate file | Holds |
+|---|---|
+| `plate-0_test-coupon_print-first.3mf` | the jewel test coupon, to print and try before anything else |
+| `plate-1_coronet_monde_hub.3mf` | the coronet (0.16 mm layers), the monde and the arch hub |
+| `plate-2_arches-x3_top-cross-half_pin_spare-coupon.3mf` | both side arches, one front/back arch, one top cross half, the pin and a second coupon |
+| `plate-3_arch_top-cross-half.3mf` | the other front/back arch and the other top cross half |
+
+The files do not choose the printer or the filament, and they leave supports alone, which
+are off in Bambu Studio's standard settings. So pick your printer and your PLA, and check
+that supports are off. They were checked piece by piece against the STL files and opened
+in PrusaSlicer, but not in Bambu Studio itself. The ermine band is not on any plate.
+
+To set a part up yourself from its STL instead, use these settings:
 
 - **Material**: PLA is fine. Colour does not matter, since it gets primed.
 - **Nozzle**: 0.4 mm.
