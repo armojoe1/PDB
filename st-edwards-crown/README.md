@@ -141,6 +141,12 @@ little room, so paint the coupon and try the stones again before you paint the c
 
 ### Where the colours go
 
+![Where the gems go](preview/gem_guide.png)
+
+The guide above shows every pocket, unrolled and seen from outside, with a letter for each
+coloured stone. It is drawn from the generator's own stone table by `gem_guide.py`
+(`preview/gem_guide.svg` is the same drawing as a vector file, for printing).
+
 The colours follow the BBC's 3D model of the real crown (see Sources). The front of the
 band was also checked against the photograph. The back and the sides come from the BBC
 model alone.
@@ -212,7 +218,7 @@ strong colours, which is why most of the list is clear.
 
 ## Assembly
 
-![Exploded view](preview/exploded.png)
+![How the parts slot together](preview/assembly_diagram.png)
 
 Dry-fit everything before gluing. Joints have 0.2 mm clearance per side.
 
