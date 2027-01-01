@@ -1,6 +1,14 @@
 {
  "editions": [
   {
+   "date": "2027-01-01",
+   "pdf": "briefs/PDB_2027-01-01.pdf.enc",
+   "json": "briefs/PDB_2027-01-01.json.enc",
+   "articles": 9,
+   "published_at": "2027-01-01T09:55:36+00:00",
+   "meta": "briefs/PDB_2027-01-01.meta.enc"
+  },
+  {
    "date": "2026-12-31",
    "pdf": "briefs/PDB_2026-12-31.pdf.enc",
    "json": "briefs/PDB_2026-12-31.json.enc",
@@ -665,5 +673,5 @@
    "meta": "briefs/PDB_2026-10-08.meta.enc"
   }
  ],
- "updated_at": "2026-12-31T09:56:21+00:00"
+ "updated_at": "2027-01-01T09:55:36+00:00"
 }
